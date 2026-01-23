@@ -1,3 +1,7 @@
+#Architecture
+arch=$(uname -a)
+printf "#Architecture: $arch\n"
+
 #CPU physical
 cpuf=$(lscpu | grep Socket | awk '{print $2}')
 printf "#CPU physical: $cpuf\n"
@@ -15,12 +19,12 @@ printf "Memory Usage: $ram_use/${ram_total}MB ($ram_percent%%)\n"
 #Disk usage
 d_total=$(df -m | grep "/dev/" | grep -v "/boot" | awk '{sum_t += $2} END {print sum_t/1024}')
 d_use=$(df -m | grep "/dev/" | grep -v "/boot" | awk '{sum_u += $3} END {print sum_u/1024}')
-d_percent=$(df -m | grep "/dev/" | grep -v "/boot" | awk '{total += $2; used += $3} END {print used/tot>
-printf "Disk Usage: %.1fGb/%.1fGb (%.0f%%)\n" "$d_use" "$d_total" "$d_percent"
+d_percent=$(df -m | grep "/dev/" | grep -v "/boot" | awk '{total += $2; used += $3} END {print used/total*100}')
+printf "Disk Usage: %.1fGb/%.1fGb (%.2f%%)\n" "$d_use" "$d_total" "$d_percent"
 
 #CPU load
 cpul=$(top -bn1 | grep 'Cpu(s)' | awk '{print 100-$8}')
-printf "CPU load: $cpul\n"
+printf "CPU load: %.2f%%\n" "$cpul"
 
 #Last boot
 lb=$(who -b | awk '{print $3, $4}')
@@ -31,7 +35,7 @@ lvmu=$(lsblk | grep -q "lvm" && echo yes || echo no)
 printf "LVM use: $lvmu\n"
 
 #TCP connections
-tcpc=$(ss -t state established | wc -l)
+tcpc=$(($(ss -t state established | wc -l)-1))
 printf "Connections TCP: $tcpc ESTABLISHED\n"
 
 #User log
@@ -45,5 +49,3 @@ printf "Network: IP $ip ($mac)\n"
 
 #Sudo usage
 sudo_use=$(grep "COMMAND=" /var/log/sudo/sudo_config | wc -l)
-printf "Sudo : $sudo_use cmd\n"
-
