@@ -23,7 +23,7 @@ d_percent=$(df -m | grep "/dev/" | grep -v "/boot" | awk '{total += $2; used += 
 printf "Disk Usage: %.1fGb/%.1fGb (%.2f%%)\n" "$d_use" "$d_total" "$d_percent"
 
 #CPU load
-cpul=$(top -bn1 | grep 'Cpu(s)' | awk '{print 100-$8}')
+cpul=$(top -bn1 | grep 'Cpu(s)' | awk '{idle=$8; if(idle>=100) print 0; else print 100-idle}')
 printf "CPU load: %.2f%%\n" "$cpul"
 
 #Last boot
