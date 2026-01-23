@@ -39,7 +39,7 @@ tcpc=$(($(ss -t state established | wc -l)-1))
 printf "Connections TCP: $tcpc ESTABLISHED\n"
 
 #User log
-ulog=$(($(users | wc -w)-2))
+ulog=$(who | grep -v seat | wc -l)
 printf "User log: $ulog\n"
 
 #Network
