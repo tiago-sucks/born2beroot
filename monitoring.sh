@@ -49,3 +49,4 @@ printf "Network: IP $ip ($mac)\n"
 
 #Sudo usage
 sudo_use=$(grep "COMMAND=" /var/log/sudo/sudo_config | wc -l)
+printf "Sudo: $sudo_use cmd\n"
